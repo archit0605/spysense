@@ -1,0 +1,23 @@
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# jupyter
+.ipynb_checkpoints/
+
+# environments
+.venv/
+venv/
+
+# data and models
+data/
+models/*.pkl
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+claude.MD

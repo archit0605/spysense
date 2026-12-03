@@ -1,0 +1,15 @@
+pandas
+numpy
+scikit-learn
+xgboost
+shap
+matplotlib
+seaborn
+kagglehub
+jupyter
+ipykernel
+pyarrow
+
+# for later stages (demo)
+# streamlit
+# androguard
