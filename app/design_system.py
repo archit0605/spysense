@@ -125,6 +125,97 @@ code {
   outline-offset: 2px !important;
 }
 
+/* Scroll ergonomics: visible non-overlay desktop scrollbar & touch panning without scroll-chaining */
+[data-testid="stMain"],
+[data-testid="stSidebar"] {
+  touch-action: pan-y;
+  overscroll-behavior-y: contain;
+}
+
+[data-testid="stMain"] {
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: #3A3E47 #121316;
+}
+
+[data-testid="stMain"]::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+[data-testid="stMain"]::-webkit-scrollbar-track {
+  background: var(--ss-bg);
+}
+
+[data-testid="stMain"]::-webkit-scrollbar-thumb {
+  background: #2F333B;
+  border-radius: 5px;
+  border: 2px solid var(--ss-bg);
+}
+
+[data-testid="stMain"]::-webkit-scrollbar-thumb:hover {
+  background: #484E5A;
+}
+
+/* Prevent accidental drag-selection on UI chrome, structural labels, and decorative visuals */
+[data-testid="stSidebar"] [class*="st-key-nav_"],
+[data-testid="stSidebar"] [class*="st-key-nav_"] a,
+[data-testid="stMain"] [data-testid="stPageLink"],
+[data-testid="stExpandSidebarButton"],
+[data-testid="stSidebarCollapseButton"],
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stExpander"] summary,
+[data-testid="stSegmentedControl"],
+.ss-brand-row,
+.ss-label,
+.ss-pipe-num,
+.ss-gauge-track,
+.ss-gauge-marker,
+.ss-gauge-labels,
+.ss-risk-pill,
+.ss-meta-chip,
+.ss-kv-k,
+.ss-file-strip-k,
+hr.ss-rule,
+hr.ss-rule-tight {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+img,
+svg,
+[data-testid="stFileUploaderDropzone"],
+[data-testid="stSidebar"] [class*="st-key-nav_"] a,
+[data-testid="stMain"] [data-testid="stPageLink"] a {
+  -webkit-user-drag: none;
+}
+
+/* Explicitly preserve intentional text selection on inputs, values, tables, and readable content */
+input,
+textarea,
+[contenteditable="true"],
+code,
+pre,
+table,
+th,
+td,
+[data-testid="stTable"],
+[data-testid="stDataFrame"],
+[data-testid="stMarkdownContainer"],
+[data-testid="stCaptionContainer"],
+[data-testid="stAlert"],
+.ss-hero-title,
+.ss-hero-lead,
+.ss-verdict-word,
+.ss-gauge-legend,
+.ss-kv-v,
+.ss-file-strip-v,
+.ss-pipe-title,
+.ss-pipe-desc {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 /* Custom sidebar layout & navigation */
 [data-testid="stSidebar"] {
   border-right: 1px solid var(--ss-rule) !important;
