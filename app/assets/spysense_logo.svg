@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="34" viewBox="0 0 176 34" fill="none">
+  <path d="M17 3L6 7.6V16C6 23.1 10.7 29.4 17 31.4C23.3 29.4 28 23.1 28 16V7.6L17 3Z" stroke="#38BDF8" stroke-width="1.75" fill="#111820"/>
+  <path d="M17 9.5L11.5 11.8V16.2C11.5 19.9 13.8 23.1 17 24.3C20.2 23.1 22.5 19.9 22.5 16.2V11.8L17 9.5Z" fill="#0284C7"/>
+  <circle cx="17" cy="16.5" r="2.2" fill="#F5F5F0"/>
+  <text x="38" y="22.5" fill="#F5F5F0" font-family="'Plus Jakarta Sans', Inter, -apple-system, sans-serif" font-size="16.5" font-weight="600" letter-spacing="-0.025em">SpySense</text>
+</svg>

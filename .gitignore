@@ -21,3 +21,6 @@ Thumbs.db
 .vscode/
 
 claude.MD
+
+# generated screenshots & audit artifacts
+design/
