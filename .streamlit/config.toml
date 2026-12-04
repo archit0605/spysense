@@ -1,0 +1,46 @@
+[server]
+maxUploadSize = 50
+
+[theme]
+base = "dark"
+primaryColor = "#3D6BFF"
+backgroundColor = "#121316"
+secondaryBackgroundColor = "#1A1C20"
+textColor = "#EDE9E0"
+linkColor = "#3D6BFF"
+borderColor = "#2A2D33"
+codeBackgroundColor = "#1A1C20"
+codeTextColor = "#EDE9E0"
+dataframeBorderColor = "#2A2D33"
+dataframeHeaderBackgroundColor = "#1A1C20"
+dataframeHeaderTextColor = "#8D9096"
+redColor = "#D65A5A"
+orangeColor = "#D1943B"
+greenColor = "#4E9F6E"
+blueColor = "#3D6BFF"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap"
+headingFont = "Newsreader:https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+headingFontSizes = ["2.25rem", "1.35rem", "1.05rem", "0.95rem", "0.875rem", "0.8rem"]
+headingFontWeights = [600, 600, 500, 500, 500, 500]
+metricValueFontSize = "1.6rem"
+metricValueFontWeight = 500
+linkUnderline = false
+baseRadius = "4px"
+buttonRadius = "4px"
+paddingTop = "1.5rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+backgroundColor = "#121316"
+secondaryBackgroundColor = "#1A1C20"
+textColor = "#EDE9E0"
+borderColor = "#2A2D33"
+primaryColor = "#3D6BFF"
+linkColor = "#3D6BFF"
+codeBackgroundColor = "#1A1C20"
+codeTextColor = "#EDE9E0"
+paddingTop = "1rem"
+paddingBottom = "1.5rem"

@@ -273,17 +273,13 @@ def _risk_level(prob: float) -> str:
     return "LOW"
 
 
-def analyze_apk(
-    apk_path: str | Path,
-    models_dir: str | Path | None = None,
-    apk_loader: Callable[[str], Any] = APK,
+def score_extraction(
+    extraction: ExtractionResult,
+    artifacts: tuple[Any, Any, list[str]],
     top_k: int = 5,
-    artifacts: tuple[Any, Any, list[str]] | None = None,
 ) -> AnalysisResult:
-    """Run full static APK validation, feature extraction, and RF risk scoring."""
-    model, imputer, feature_names = artifacts if artifacts is not None else load_artifacts(models_dir)
-    extraction = extract_features(apk_path, feature_names=feature_names, apk_loader=apk_loader)
-
+    """Validate extracted schema, impute missing values, and score with the RF model."""
+    model, imputer, feature_names = artifacts
     if list(extraction.features_df.columns) != feature_names:
         raise ValueError("Extracted feature columns do not match expected model schema order.")
     if extraction.features_df.shape != (1, len(feature_names)):
@@ -333,3 +329,17 @@ def analyze_apk(
         unavailable_features=extraction.unavailable_features,
         reasons=pd.DataFrame(reason_rows),
     )
+
+
+def analyze_apk(
+    apk_path: str | Path,
+    models_dir: str | Path | None = None,
+    apk_loader: Callable[[str], Any] = APK,
+    top_k: int = 5,
+    artifacts: tuple[Any, Any, list[str]] | None = None,
+) -> AnalysisResult:
+    """Run full static APK validation, feature extraction, and RF risk scoring."""
+    resolved_artifacts = artifacts if artifacts is not None else load_artifacts(models_dir)
+    _, _, feature_names = resolved_artifacts
+    extraction = extract_features(apk_path, feature_names=feature_names, apk_loader=apk_loader)
+    return score_extraction(extraction, resolved_artifacts, top_k=top_k)
