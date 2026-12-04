@@ -10,6 +10,9 @@ jupyter
 ipykernel
 pyarrow
 
+androguard
+pytest
+
 # for later stages (demo)
-# streamlit
-# androguard
+streamlit
+fpdf2
