@@ -83,10 +83,8 @@ _DESIGN_CSS = """
   --ss-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-/* Hide default Streamlit deploy/menu clutter while keeping mobile/collapsed sidebar toggle */
-[data-testid="stAppDeployButton"],
-[data-testid="stMainMenu"],
-[data-testid="stToolbarActions"] {
+/* Hide default Streamlit main menu clutter while keeping Deploy button and sidebar toggle */
+[data-testid="stMainMenu"] {
   display: none !important;
 }
 
